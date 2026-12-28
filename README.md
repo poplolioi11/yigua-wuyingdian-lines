@@ -1,6 +1,28 @@
-# 御纂周易折中(1715;武英殿;T2354494/LI00000554)爻辭轉錄資料 / Yuzuan Zhouyi Zhezhong [Imperially compiled synthesis of the Zhouyi]: Line-statement transcription dataset
+# 御纂周易折中 · 武英殿本爻辭
 
-## 摘要 / Abstract
+> 乾　初九：潛龍勿用
+
+[對照哈佛藏本](https://nrs.harvard.edu/URN-3:FHCL:4142005:VIEW?page=16765411) · [讀爻辭](wuying-lines.txt) · [JSON](wuying-lines.json) · [TEI XML](tei/wuying-lines.tei.xml) · [English](#english-summary)
+
+做[一卦](https://yigua.art/)時，我把爻辭和書影逐條連在一起，方便讀者從一句話回到原頁。這裡收錄六十四卦的 384 條爻辭，另有乾「用九」、坤「用六」。這兩條的個別頁面仍待補。
+
+**Line texts from the 1715 Wuyingdian edition of the *Book of Changes*.** Start with the first line of Qian above and follow it to the printed page. The collection includes 384 line statements plus *Yong Jiu* and *Yong Liu*. Separate page references for those two are still missing.
+
+## 下載與使用
+
+- [wuying-lines.json](wuying-lines.json)：包含卦號、卦名、六條爻辭、逐爻影像網址及來源資訊。
+- [wuying-lines.txt](wuying-lines.txt)：方便直接閱讀的文字版。
+- [TEI P5 XML](tei/wuying-lines.tei.xml)：保留原文字串、逐爻來源及來源 JSON 快照；[編碼與驗證說明](tei/README-TEI.md)。
+- [PROVENANCE.md](PROVENANCE.md)：底本、既有校對紀錄與未解決的來源缺口。
+- [SHA256SUMS](SHA256SUMS)：兩份資料檔的 SHA-256 校驗值。
+
+JSON 的 `hexagrams` 按文王卦序排列；每卦的 `lines` 與 `lineSources` 均由初爻到上爻一一對應。`special` 只出現在乾、坤，分別收用九、用六。爻位後的全形冒號是資料欄位分隔，不是為原典新增句讀。原刻的「无」「羣」「牀」等用字保留，不做全域簡繁轉換。
+
+## 版本與書目 · Edition
+
+御纂周易折中(1715;武英殿;T2354494/LI00000554)爻辭轉錄資料 / Yuzuan Zhouyi Zhezhong [Imperially compiled synthesis of the Zhouyi]: Line-statement transcription dataset
+
+### 摘要 / Abstract
 
 《御纂周易折中》是清代李光地等奉敕編纂的《周易》經傳注釋彙編,所用武英殿本刊於1715年北京。這份爻辭資料可供易學經文比對、字詞查找與原頁引用。本版整理既有網站匯出的影像轉錄資料，原專案公開說明記載製作有AI協助，未於本版重做全量初錄或獨立二校。本版轉錄六十四卦384條爻辭及乾「用九」、坤「用六」,提供JSON、TXT與新增的TEI P5 XML,不含卦辭或注釋;多數爻辭依哈佛燕京圖書館T2354494,第20卦依明治大學LI00000554,同版藏本尚未證實為同次印刷。既有影像覆核標記不代表獨立二校,用九、用六的個別原頁定位仍待核實。
 
@@ -32,24 +54,6 @@ Yuzuan Zhouyi Zhezhong is a Qing imperially commissioned compilation of the Zhou
 
 正式封存：**[資料包 0.1.0 · DOI: 10.5281/zenodo.23298982](https://doi.org/10.5281/zenodo.23298982)**。學術引用請使用這個特定版本 DOI；[全版本 DOI](https://doi.org/10.5281/zenodo.23298981) 用於介紹持續維護的整個資料集，會指向最新封存版。
 
-## 🌌 創作者宣言 / Creator's Statement
-
-本專案的誕生，得益於無數前人留下的文化資產，以及現代 AI 技術的協助。在數位與 AI 交織的時代，沒有任何創意是孤立存在的。
-
-我不尋求將此專案商業變現。我的核心願景是：**「讓我的創意與勞動，成為他人創意的墊腳石。」** 正如我站在前人的肩膀上一樣，我衷心希望這份結構化的開源資料，能成為你創新、研究或二次創作的起點。
-
-如果您在您的研究、App、或任何專案中引用了本庫受 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) 授權的原創說明，請依該條款標示來源。古籍原文屬公有領域，可自由使用；對於這部分，我也誠摯邀請您保留「yigua.art網站轉譯 / poplolioi11」署名，或自願透過 [Issues](https://github.com/poplolioi11/yigua-wuyingdian-lines/issues) 分享您的成果，但這不是使用條件。這能讓我看到這份瘋狂的熱情在世界上留下了什麼樣的痕跡。謝謝你，與我共同編織這個時代的文化記憶。
-
-## 下載與使用
-
-- [wuying-lines.json](wuying-lines.json)：包含卦號、卦名、六條爻辭、逐爻影像網址及來源資訊。
-- [wuying-lines.txt](wuying-lines.txt)：方便直接閱讀的文字版。
-- [TEI P5 XML](tei/wuying-lines.tei.xml)：保留原文字串、逐爻來源及來源 JSON 快照；[編碼與驗證說明](tei/README-TEI.md)。
-- [PROVENANCE.md](PROVENANCE.md)：底本、既有校對紀錄與未解決的來源缺口。
-- [SHA256SUMS](SHA256SUMS)：兩份資料檔的 SHA-256 校驗值。
-
-JSON 的 `hexagrams` 按文王卦序排列；每卦的 `lines` 與 `lineSources` 均由初爻到上爻一一對應。`special` 只出現在乾、坤，分別收用九、用六。爻位後的全形冒號是資料欄位分隔，不是為原典新增句讀。原刻的「无」「羣」「牀」等用字保留，不做全域簡繁轉換。
-
 ### 格式、欄位與覆蓋範圍
 
 兩份檔案均為 UTF-8 文字。JSON 以 `meta` 保存整理資訊，以 `hexagrams` 保存六十四卦記錄；TXT 是同一份資料的閱讀用匯出，不是另一底本。主要欄位如下；這是欄位說明，**不是完整 JSON Schema 或 TEI schema**。
@@ -69,7 +73,15 @@ JSON 的 `hexagrams` 按文王卦序排列；每卦的 `lines` 與 `lineSources`
 
 發行包 **0.1.0** 新增 TEI P5 4.12.0 XML，以官方 Relax NG schema 與專案一致性檢查驗證；原 JSON／TXT 位元內容未改。TEI 可無損回讀原文字串、逐爻來源及完整來源 JSON。沒有製作專屬 ODD、正式 JSON Schema、完整校勘 apparatus 或逐字影像座標；不打包館藏影像。格式通過不能證明古籍文字正確，也不代表全書數位校勘完成。詳見 [TEI 說明](tei/README-TEI.md)。
 
-可用 Node.js 18 或更新版本執行不需要安裝套件的資料檢查：
+在 `main` 核對爻辭檔案，可執行下列指令。macOS 使用第一行，Linux 可用第二行。
+
+```sh
+shasum -a 256 -c SHA256SUMS
+# Linux
+sha256sum -c SHA256SUMS
+```
+
+**驗證 v0.1.0**　請在[固定版原始碼](https://github.com/poplolioi11/yigua-wuyingdian-lines/tree/v0.1.0)中，用 Node.js 18 以上執行下列指令，不需安裝套件。主分支更新了 `CITATION.cff` 的題名與署名，舊程式仍比對封存版引用欄位，在主分支會停在 `citation title mismatch`。
 
 ```sh
 node verify.mjs
@@ -94,6 +106,7 @@ node verify.mjs
 
 ```sh
 git rev-parse HEAD
+# v0.1.0
 node verify.mjs
 ```
 
@@ -101,9 +114,9 @@ node verify.mjs
 
 ## 引用與共同維護
 
-根目錄的 [CITATION.cff](CITATION.cff) 提供機器可讀的資料集引用資訊，使用公開帳號 `poplolioi11` 署名，不公開真實姓名或私人信箱。GitHub 的「Cite this repository」入口可取得 APA 與 BibTeX 格式；引用特定資料時，請另記錄所用提交識別碼或檔案 SHA-256，便於追溯。
+根目錄的 [CITATION.cff](CITATION.cff) 提供機器可讀的資料集引用資訊，目前以 Chu, Chen-Yu 署名，連結至 GitHub 帳號 `poplolioi11` 和 ORCID，不列私人信箱。GitHub 的「Cite this repository」入口可取得 APA 與 BibTeX 格式；引用特定資料時，請另記錄所用提交識別碼或檔案 SHA-256，便於追溯。
 
-建議引用（請依投稿規範調整格式）：
+引用主分支時請依 `CITATION.cff` 記載 Chu, Chen-Yu、完整雙語題名與提交識別碼。下例沿用 v0.1.0 封存時的署名與簡題，格式可依投稿規範調整。
 
 > poplolioi11（一卦 yigua.art）。（2026）。《御纂周易折中》武英殿刊本·六十四卦爻辭（發行包 0.1.0）［資料集］。Zenodo。[https://doi.org/10.5281/zenodo.23298982](https://doi.org/10.5281/zenodo.23298982)
 
@@ -150,6 +163,14 @@ node verify.mjs
 - 可編碼的異體字不等於摹刻。檔案不重現原刻全部排印字形、墨跡或圈點，也不自行改為現代通行字、補標點或刪字。
 - 此處發布的是爻辭範圍，不能據此推定一卦其他卦辭、注解或外語版本已採相同底本或完成相同校對。
 
+## 🌌 創作者宣言 / Creator's Statement
+
+這份資料來自前人留下的典籍，整理時也有 AI 協助。我無意靠這份專案營利，只希望別人做研究、寫程式或創作時，能少做一遍整理的工夫。
+
+古籍原文屬公有領域。若方便，請保留「yigua.art網站轉譯 / poplolioi11」的署名，也歡迎在 [Issues](https://github.com/poplolioi11/yigua-wuyingdian-lines/issues) 分享用途，兩者都出於自願。引用我撰寫、受 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) 保護的說明時，請依授權標明出處。
+
+I prepared this noncommercial project with AI assistance so others can reuse the work in research, software and art. The historical text is in the public domain. The attribution terms for my own notes are set out below.
+
 ## 與既有資料的關係
 
 已有他人公開《御纂周易折中》的全文整理，例如 [CnPeng/AncientChineseBook 的全文檔案](https://github.com/CnPeng/AncientChineseBook/blob/master/01%E6%98%93%E8%97%8F-0195%E9%83%A8/01%E6%98%93%E7%BB%8F-49%E9%83%A8/%E5%BE%A1%E7%BA%82%E5%91%A8%E6%98%93%E6%8A%98%E4%B8%AD-%E6%B8%85-%E6%9D%8E%E5%85%89%E5%9C%B0.txt)。它是相關整理工作的例子，**不是本資料集的取文底本**。本庫不主張首度數位化、不宣稱獨占古籍文字，也未比較兩者全文的準確率。
@@ -162,8 +183,8 @@ This structured I Ching (Yijing / Zhouyi) dataset contains the 384 line statemen
 
 Most line-image references point to the Harvard-Yenching Library copy; hexagram 20 uses the Meiji University Library copy of the same edition, not a proven identical print run. The records are existing yigua exports, not a new complete second collation. Separate page citations for the two special statements remain to be added. See [PROVENANCE.md](PROVENANCE.md) for the damaged-print note and other limitations.
 
-The ancient public-domain text may be used, adapted, and used commercially without a new restriction from this transcription. Attribution to **yigua.art網站轉譯** (image transcription and preparation, not a new translation) is requested, not imposed on the public-domain text. The dataset is prepared and maintained by **poplolioi11 (一卦 yigua.art)**. Copyright-protected original documentation is licensed under CC BY 4.0. `node verify.mjs` checks file integrity and structure, not philological correctness.
+The ancient public-domain text may be used, adapted, and used commercially without a new restriction from this transcription. Attribution to **yigua.art網站轉譯** (image transcription and preparation, not a new translation) is requested, not imposed on the public-domain text. The dataset is prepared and maintained by **poplolioi11 (一卦 yigua.art)**. Copyright-protected original documentation is licensed under CC BY 4.0. On `main`, check the two data files with `shasum -a 256 -c SHA256SUMS` or `sha256sum -c SHA256SUMS`. Run `node verify.mjs` with Node.js 18 or later in the [v0.1.0 source tree](https://github.com/poplolioi11/yigua-wuyingdian-lines/tree/v0.1.0). Its citation checks expect the archived title and attribution. The updated citation on `main` triggers a title mismatch. These checks cover file integrity and structure. Textual readings still require comparison with the scans.
 
-[CITATION.cff](CITATION.cff) provides dataset citation metadata, not automatic usage or citation tracking. Corrections and optional reports of reuse are welcome through [Issues](https://github.com/poplolioi11/yigua-wuyingdian-lines/issues); evidence-based changes may be submitted through pull requests. Reuse of the public-domain text does not require reporting it to the maintainer.
+[CITATION.cff](CITATION.cff) credits Chen-Yu Chu and links to the same GitHub account and ORCID. It provides citation metadata, not automatic usage or citation tracking. Corrections and optional reports of reuse are welcome through [Issues](https://github.com/poplolioi11/yigua-wuyingdian-lines/issues); evidence-based changes may be submitted through pull requests. Reuse of the public-domain text does not require reporting it to the maintainer.
 
 For scholarly use, cite the versioned digital dataset, the historical edition, and the holding institution or page image separately. Package 0.1.0 adds TEI P5 XML, validated against the official 4.12.0 Relax NG schema and lossless source comparisons, without changing the original UTF-8 JSON/TXT. DOI: https://doi.org/10.5281/zenodo.23298982 (publication and registration status are authoritative on Zenodo). No custom ODD, complete critical apparatus, formal JSON Schema or independent double collation is claimed. XML validity and a DOI are not scholarly quality certifications; verify consequential readings against the scans and report uncertainty with page-level evidence.
