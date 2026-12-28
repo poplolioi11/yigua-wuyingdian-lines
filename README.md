@@ -73,21 +73,25 @@ Yuzuan Zhouyi Zhezhong is a Qing imperially commissioned compilation of the Zhou
 
 發行包 **0.1.0** 新增 TEI P5 4.12.0 XML，以官方 Relax NG schema 與專案一致性檢查驗證；原 JSON／TXT 位元內容未改。TEI 可無損回讀原文字串、逐爻來源及完整來源 JSON。沒有製作專屬 ODD、正式 JSON Schema、完整校勘 apparatus 或逐字影像座標；不打包館藏影像。格式通過不能證明古籍文字正確，也不代表全書數位校勘完成。詳見 [TEI 說明](tei/README-TEI.md)。
 
-在 `main` 核對爻辭檔案，可執行下列指令。macOS 使用第一行，Linux 可用第二行。
+只核對 JSON 與 TXT 的校驗值時，請依作業系統擇一執行。
 
 ```sh
+# macOS
 shasum -a 256 -c SHA256SUMS
 # Linux
 sha256sum -c SHA256SUMS
 ```
 
-**驗證 v0.1.0**　請在[固定版原始碼](https://github.com/poplolioi11/yigua-wuyingdian-lines/tree/v0.1.0)中，用 Node.js 18 以上執行下列指令，不需安裝套件。主分支更新了 `CITATION.cff` 的題名與署名，舊程式仍比對封存版引用欄位，在主分支會停在 `citation title mismatch`。
+**完整性檢查**　在專案根目錄用 Node.js 18 以上執行，不需安裝套件。
 
 ```sh
 node verify.mjs
+node --test verify.test.mjs
 ```
 
-這項檢查只驗證資料結構、JSON/TXT 一致性、來源網址形式及既有檔案校驗值；**不替代對原刻影像的逐字校對，也不保證外部網址永遠可用**。
+第一個指令會比對資料檔、逐爻來源與 `CITATION.cff` 的必要欄位。第二個指令用暫存副本測試錯誤的題名、署名、網址和檔案內容是否會被拒絕。若要重現 [v0.1.0](https://github.com/poplolioi11/yigua-wuyingdian-lines/tree/v0.1.0) 的結果，請在該版目錄執行該版的 `node verify.mjs`，並保留隨附的舊版引用檔。
+
+檢查涵蓋資料結構、JSON/TXT 一致性、來源網址格式、固定校驗值與指定引用欄位。完整的 CFF 格式另依 1.2.0 結構定義驗證。程式檢查**不替代對原刻影像的逐字校對，也不保證外部網址永遠可用**。
 
 ### 可重現的版本與完整性
 
@@ -106,7 +110,6 @@ node verify.mjs
 
 ```sh
 git rev-parse HEAD
-# v0.1.0
 node verify.mjs
 ```
 
@@ -183,7 +186,7 @@ This structured I Ching (Yijing / Zhouyi) dataset contains the 384 line statemen
 
 Most line-image references point to the Harvard-Yenching Library copy; hexagram 20 uses the Meiji University Library copy of the same edition, not a proven identical print run. The records are existing yigua exports, not a new complete second collation. Separate page citations for the two special statements remain to be added. See [PROVENANCE.md](PROVENANCE.md) for the damaged-print note and other limitations.
 
-The ancient public-domain text may be used, adapted, and used commercially without a new restriction from this transcription. Attribution to **yigua.art網站轉譯** (image transcription and preparation, not a new translation) is requested, not imposed on the public-domain text. The dataset is prepared and maintained by **poplolioi11 (一卦 yigua.art)**. Copyright-protected original documentation is licensed under CC BY 4.0. On `main`, check the two data files with `shasum -a 256 -c SHA256SUMS` or `sha256sum -c SHA256SUMS`. Run `node verify.mjs` with Node.js 18 or later in the [v0.1.0 source tree](https://github.com/poplolioi11/yigua-wuyingdian-lines/tree/v0.1.0). Its citation checks expect the archived title and attribution. The updated citation on `main` triggers a title mismatch. These checks cover file integrity and structure. Textual readings still require comparison with the scans.
+The ancient public-domain text may be used, adapted, and used commercially without a new restriction from this transcription. Attribution to **yigua.art網站轉譯** (image transcription and preparation, not a new translation) is requested, not imposed on the public-domain text. The dataset is prepared and maintained by **poplolioi11 (一卦 yigua.art)**. Copyright-protected original documentation is licensed under CC BY 4.0. On `main`, check the two data files with `shasum -a 256 -c SHA256SUMS` or `sha256sum -c SHA256SUMS`. With Node.js 18 or later, run `node verify.mjs` to check the data, source references and required citation fields. Run `node --test verify.test.mjs` for regression tests on temporary copies. For the [v0.1.0 archive](https://github.com/poplolioi11/yigua-wuyingdian-lines/tree/v0.1.0), use its own verifier and citation file together. Full CFF validation requires the 1.2.0 schema. Textual readings still require comparison with the scans.
 
 [CITATION.cff](CITATION.cff) credits Chen-Yu Chu and links to the same GitHub account and ORCID. It provides citation metadata, not automatic usage or citation tracking. Corrections and optional reports of reuse are welcome through [Issues](https://github.com/poplolioi11/yigua-wuyingdian-lines/issues); evidence-based changes may be submitted through pull requests. Reuse of the public-domain text does not require reporting it to the maintainer.
 

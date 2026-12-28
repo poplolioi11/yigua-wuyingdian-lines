@@ -47,13 +47,27 @@ assert.ok(txt.includes(`專案：${dataset.meta.projectUrl}\n`), 'TXT project li
 
 // Required-field consistency only, not a complete CFF schema validator.
 const citation = await readFile(new URL('CITATION.cff', directory), 'utf8');
-assert.match(citation, /^cff-version: 1\.2\.0$/mu, 'CFF version mismatch');
-assert.match(citation, /^type: dataset$/mu, 'citation must identify a dataset');
-assert.match(citation, /^title: "《御纂周易折中》武英殿刊本·六十四卦爻辭"$/mu, 'citation title mismatch');
-assert.match(citation, /^  - family-names: "poplolioi11"$/mu, 'citation author attribution mismatch');
-assert.match(citation, /^    website: "https:\/\/github\.com\/poplolioi11"$/mu, 'citation creator profile mismatch');
-assert.match(citation, /^url: "https:\/\/github\.com\/poplolioi11\/yigua-wuyingdian-lines"$/mu, 'citation project link mismatch');
-assert.match(citation, /^license-url: "https:\/\/github\.com\/poplolioi11\/yigua-wuyingdian-lines\/blob\/main\/LICENSE\.md"$/mu, 'citation license scope link mismatch');
+// Check this repository's fixed CFF layout. Keep author fields together so
+// a name and profile belonging to different entries cannot pass as one person.
+const blocks = citation.replace(/\r\n/gu, '\n').trimEnd().split(/\n(?=\S)/u);
+const required = {
+  'cff-version': '1.2.0',
+  type: 'dataset',
+  title: '"御纂周易折中(1715;武英殿;T2354494/LI00000554)爻辭轉錄資料 / Yuzuan Zhouyi Zhezhong [Imperially compiled synthesis of the Zhouyi]: Line-statement transcription dataset"',
+  authors: `
+  - family-names: Chu
+    given-names: Chen-Yu
+    orcid: https://orcid.org/0009-0003-9738-6914
+    website: ${dataset.meta.creatorUrl}`,
+  url: `"${dataset.meta.projectUrl}"`,
+  'license-url': `"${dataset.meta.projectUrl}/blob/main/LICENSE.md"`,
+};
+for (const [field, expected] of Object.entries(required)) {
+  const matches = blocks.filter(block => block.startsWith(`${field}:`));
+  const separator = field === 'authors' ? ':' : ': ';
+  assert.deepEqual(matches, [`${field}${separator}${expected}`], `citation ${field} mismatch`);
+}
+
 let lineCount = 0;
 let sourceCount = 0;
 let specialCount = 0;
